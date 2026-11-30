@@ -9,7 +9,7 @@ description = "Deterministic, explainable view-optimised residential tower massi
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-dependencies = ["numpy>=1.24", "shapely>=2.0", "ezdxf>=1.1", "pyyaml>=6.0"]
+dependencies = ["numpy>=1.24", "shapely>=2.0", "ezdxf>=1.1", "pyyaml>=6.0", "ortools>=9.10"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]

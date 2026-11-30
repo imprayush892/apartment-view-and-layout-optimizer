@@ -6,7 +6,23 @@ layout**. It behaves like a computational architect:
 **Context → Rules → Geometry → Evaluation → Optimisation → Explainable design**
 
 Every generated option can be traced to the rule ids, user limits, assumptions and data that
-produced it. No black-box optimisation and no randomness: the same inputs give byte-identical output.
+produced it. No black-box optimisation. The Python engine is deterministic: the same inputs give
+byte-identical output. The web app explores new designs on every run from a random seed, and its
+"Repeatable" mode replays any seed exactly.
+
+## Start here
+
+| I want to… | Do this |
+|---|---|
+| See the product | Open `deploy/index.html` (investor landing page) → "Open the live demo", or serve `deploy/` with any static server: `python3 -m http.server -d deploy 8000` |
+| Publish it on GitHub Pages | Push to `main`, then in the repo settings set **Pages → Source: GitHub Actions**. `.github/workflows/pages.yml` builds and publishes `deploy/` (landing page at `/`, app at `/app/`) |
+| Publish it on Netlify | "Add new site → Import from Git" and pick this repo; `netlify.toml` sets everything (publish dir `deploy`). Or drag the `deploy/` folder onto app.netlify.com/drop |
+| Run the Python engine and tests | `pip install -e ".[dev]"` then `pytest` (65 tests; CI runs them on every push via `.github/workflows/tests.yml`) |
+| Change the web app | Edit `web/`, then run `python3 tools/build_site.py` to refresh `deploy/app/` (the Pages and Netlify builds run it for you) |
+
+**Branches:** `main` holds the final product. `claude/serene-noether-1jd4gj` (web app, architect
+and UX studies, investor package) and `claude/funny-johnson-f5q8l6` (Python feasibility module) are
+the feature branches it was merged from, kept for history.
 
 > **Reference case (conceptual only):** a greenfield residential tower at Dadar–Shivaji Park,
 > Mumbai. Every apartment is independently saleable, with sea views from living rooms and bedrooms,
